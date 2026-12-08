@@ -3,13 +3,17 @@ import type { RefObject } from 'react'
 import { navigationItems } from '../../config/navigation'
 
 type SidebarProps = {
+  currentView: 'overview' | 'cases'
   mobileOpen: boolean
   onClose: () => void
   onNavigate: (label: string) => void
+  onViewChange: (view: 'overview' | 'cases') => void
   firstItemRef: RefObject<HTMLButtonElement | null>
 }
 
-export function Sidebar({ mobileOpen, onClose, onNavigate, firstItemRef }: SidebarProps) {
+export function Sidebar({ currentView, mobileOpen, onClose, onNavigate, onViewChange, firstItemRef }: SidebarProps) {
+  const firstActionLabel = navigationItems.find(({ view }) => view !== currentView)?.label
+
   return (
     <>
       {mobileOpen && (
@@ -48,20 +52,34 @@ export function Sidebar({ mobileOpen, onClose, onNavigate, firstItemRef }: Sideb
         </div>
         <nav className="flex-1 space-y-1 px-2 py-6 lg:px-3">
           <p className="hidden px-3 pb-3 text-[10px] font-semibold tracking-[0.16em] text-secondary/75 uppercase lg:block">Workspace</p>
-          {navigationItems.map(({ label, icon: Icon }) => (
-            <button
-              type="button"
-              ref={label === navigationItems[0].label ? firstItemRef : undefined}
-              key={label}
-              aria-label={label}
-              title={label}
-              className="group flex min-h-11 w-full items-center justify-center gap-3 rounded-control px-2 text-left text-sm font-medium text-secondary transition-colors hover:bg-page hover:text-shell-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-secondary lg:justify-start lg:px-3"
-              onClick={() => onNavigate(label)}
-            >
-              <Icon size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 transition-colors group-hover:text-shell-forest" />
-              <span className="hidden truncate lg:inline">{label}</span>
-            </button>
-          ))}
+          {navigationItems.map(({ label, icon: Icon, view }) => {
+            const isCurrent = view === currentView
+            const itemClass = `group flex min-h-11 w-full items-center justify-center gap-3 rounded-control px-2 text-left text-sm transition-colors lg:justify-start lg:px-3 ${isCurrent ? 'border-l-2 border-soft-lime bg-page font-semibold text-shell-forest' : 'font-medium text-secondary hover:bg-page hover:text-shell-forest'}`
+            const itemContent = (
+              <>
+                <Icon size={18} strokeWidth={1.75} aria-hidden="true" className="shrink-0 transition-colors group-hover:text-shell-forest" />
+                <span className="hidden truncate lg:inline">{label}</span>
+              </>
+            )
+
+            return (
+              <button
+                type="button"
+                ref={label === firstActionLabel ? firstItemRef : undefined}
+                key={label}
+                aria-label={label}
+                title={label}
+                className={`${itemClass} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-secondary`}
+                aria-current={isCurrent ? 'page' : undefined}
+                onClick={() => {
+                  if (view) onViewChange(view)
+                  else onNavigate(label)
+                }}
+              >
+                {itemContent}
+              </button>
+            )
+          })}
         </nav>
         <div className="hidden border-t border-line px-5 py-5 text-xs leading-relaxed text-secondary lg:block">
           Smarter Recovery.<br />Stronger Trust.

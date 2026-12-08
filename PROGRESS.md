@@ -90,6 +90,90 @@ Refined the Phase 01B shell to use the approved RinSetu palette exactly: forest 
 | Whitespace check | `git diff --check` passed |
 | Physical devices and other browsers | Not tested |
 
+## Phase 02A — complete, 8 December 2026
+
+Replaced the Design Preview as the main screen with a Recovery Overview built only from synthetic fixture data. The recovery rate is calculated as month-to-date recovered amount divided by the amount due this month (₹74,60,000 ÷ ₹1,09,06,000 = 68.4%). Seven synthetic daily collection points total ₹8,82,000. Five fictional cases appear in the sample list; the priority follow-ups refer to three of those same case IDs. None of the dashboard values or records come from a backend API, and no calls, payments or customer actions are performed. The existing Design Preview remains in the source unchanged. The header continues to use the existing backend health hook and `/api/health` endpoint.
+
+| Files | Change |
+| --- | --- |
+| frontend/src/types/recovery.ts | Defines typed KPI, collection, follow-up and recovery-case shapes |
+| frontend/src/data/demoRecovery.ts | Stores all fictional dashboard metrics and records in one fixture |
+| frontend/src/utils/formatCurrency.ts | Formats exact and compact Indian rupee amounts |
+| frontend/src/pages/RecoveryOverview.tsx | Arranges the page heading, demo label, metrics and dashboard sections |
+| frontend/src/components/dashboard/KpiCard.tsx | Renders one summary metric with supporting context |
+| frontend/src/components/dashboard/CollectionTrendChart.tsx | Draws the seven-day collection trend with accessible inline SVG |
+| frontend/src/components/dashboard/PriorityFollowUps.tsx | Shows read-only synthetic review cues linked to sample cases |
+| frontend/src/components/dashboard/RecoveryCasesTable.tsx | Shows a wide-screen table and readable case cards below wide-desktop widths |
+| frontend/src/App.tsx | Mounts Recovery Overview in the existing AppLayout; DesignPreview is preserved |
+| frontend/src/components/layout/AppHeader.tsx | Updates the workspace label and exposes health using the existing hook |
+| frontend/src/config/navigation.ts, frontend/src/components/layout/Sidebar.tsx | Marks Overview as the current screen; other navigation remains placeholder-only |
+| README.md, PROGRESS.md | Documented demo data, metric definition, architecture, implementation and verification |
+
+| Check | Observed result |
+| --- | --- |
+| Frontend production build | `npm run build` passed TypeScript checking and Vite bundling |
+| Chrome layout review | Inspected desktop 1440×1200, tablet 900×1200 and mobile 390×844 screenshots; also inspected 320px mobile and checked 1024px and 1280px breakpoints |
+| Responsive width and case presentation | Document width did not exceed the viewport at 320, 390, 900, 1024, 1280 or 1440 CSS pixels; table is shown at 1280px and wider, compact case cards below that width |
+| Dashboard data and health status | Browser showed the DEMO DATA label and Connected health state; `/api/health` remained the only backend request |
+| Backend health test | 1 existing endpoint test passed; Starlette emitted the existing HTTPX deprecation warning |
+| Whitespace check | `git diff --check` passed |
+| Physical devices and other browsers | Not tested |
+
+## Phase 02B — complete, 8 December 2026
+
+Added a Recovery Cases screen using the existing React, TypeScript, Vite and design system. The Overview and Cases items switch views through local application state; other sidebar entries remain placeholders and no router or dependency was added. Ten fictional records are stored in the existing demo fixture. Search supports customer names and masked account references, while status, priority and overdue filters combine. The Reset control clears every filter. Summary counts are 10 total, 6 overdue, 3 high-priority and 3 requiring follow-up. Follow-up due includes only active records whose next date is on or before the fixed demo date (8 December 2026), excluding Resolved and Closed cases. Case selection opens an accessible read-only side panel on desktop and full-height detail view on narrow screens. No backend API or customer action was added. Recovery Overview metrics and its seven-day trend remain unchanged; DesignPreview remains preserved. No backend files changed.
+
+| Files | Change |
+| --- | --- |
+| frontend/src/types/recovery.ts | Added account reference, next follow-up date, resolved/closed statuses and filter shape |
+| frontend/src/data/demoRecovery.ts | Added fixed demo date and fictional case attributes/records; existing overview values and seven-day trend retained |
+| frontend/src/components/cases/CaseFilters.tsx | Search input, three controlled filters and reset control |
+| frontend/src/components/cases/RecoveryCasesList.tsx | Desktop case table, narrow-screen cards, empty state and selection control |
+| frontend/src/components/cases/SelectedCasePanel.tsx | Keyboard-accessible, read-only case detail drawer |
+| frontend/src/pages/RecoveryCasesPage.tsx | Combines demo label, consistent summary counts, filtering and case list |
+| frontend/src/App.tsx | Adds simple Overview/Cases view switching |
+| frontend/src/components/layout/AppLayout.tsx, frontend/src/components/layout/Sidebar.tsx, frontend/src/config/navigation.ts | Connect Overview and Cases navigation while retaining placeholders for other items |
+| README.md, PROGRESS.md | Documented features, demo-only behavior, metric rules and checks |
+
+| Check | Observed result |
+| --- | --- |
+| Frontend production build | `npm run build` passed TypeScript and Vite production build |
+| Backend health test | `python -m unittest discover -s tests -v` passed 1 test; existing Starlette/httpx deprecation warning appeared |
+| Whitespace check | `git diff --check` passed |
+| Browser search/filter checks | Headless Chrome passed name search, account reference search, status, priority, overdue range, combined filters, reset, and empty-result state |
+| Case panel interaction | Headless Chrome opened and closed the detail panel with its close control and Escape on desktop/mobile; focus returned to the case control |
+| Responsive layout | Inspected headless Chrome screenshots at 1440px (desktop table), 900px (tablet cards), 390px and 320px (mobile cards); also checked 1280px. No horizontal page overflow at any checked width |
+| Overview and health indicator | Browser showed Connected from the existing health hook; network entries showed one `/api/health` request per app load. Direct GET returned `{"status":"ok"}`. Switching back to Overview retained its existing metrics and all seven chart points |
+| Physical devices and other browsers | Not tested |
+
+## Phase 02C — complete, 8 December 2026
+
+Added a dedicated, read-only detail view for every selectable recovery case. Supplemental synthetic loan details live separately from the case list and dashboard fixture and use the same ten case IDs. Financial values use the stated simplified principal-only rule: original principal equals recovered-to-date plus the existing outstanding balance; this is not real bank loan accounting. Each synthetic payment event reconciles with the recovered-to-date figure. Activity events render in chronological order with dates and descriptions. Promise-to-pay appears only for cases with an explicit typed promise record. Back navigation preserves search, filters, and list scroll position. No case actions, recovery API calls, dependencies, or backend file changes were added; DesignPreview and Recovery Overview remain preserved.
+
+| Files | Change |
+| --- | --- |
+| frontend/src/types/recovery.ts | Added typed case details, promises, and activity events; made follow-up date nullable for resolved/closed cases |
+| frontend/src/data/demoCaseDetails.ts | Added synthetic loan terms, balanced amounts, explicit promise records, and activity for all ten case IDs |
+| frontend/src/components/cases/CaseFinancialSummary.tsx | Displays original, recovered, outstanding, and monthly EMI values with the accounting assumption |
+| frontend/src/components/cases/CaseActivityTimeline.tsx | Displays sorted, dated synthetic events and payment amounts |
+| frontend/src/pages/RecoveryCaseDetailPage.tsx | Composes the read-only case header, financials, loan/recovery information, optional promise, and timeline |
+| frontend/src/pages/RecoveryCasesPage.tsx | Opens details by case ID and restores the filtered list and scroll position on back |
+| frontend/src/components/cases/RecoveryCasesList.tsx | Sends existing desktop/mobile case selections to page-level detail state |
+| frontend/src/components/cases/SelectedCasePanel.tsx | Removed after confirming its only use was the case list and replacing its behavior with the dedicated page |
+| README.md, PROGRESS.md | Documented details, synthetic accounting, event reconciliation, and checks |
+
+| Check | Observed result |
+| --- | --- |
+| Frontend production build | `npm run build` passed TypeScript and Vite production build |
+| Backend health test | Existing unittest discovery passed 1 test; Starlette/httpx emitted its existing deprecation warning |
+| Whitespace check | `git diff --check` passed |
+| Case/detail ID coverage | Browser opened all ten cases and confirmed the selected record ID and name |
+| Financial consistency | Browser verified original = recovered + outstanding and synthetic payment totals = recovered amount for all cases |
+| Timeline and promises | Browser verified chronological event dates and descriptions; promise content appears only for the two explicit records |
+| Back navigation | Browser confirmed search, filters, and list scroll position persist after opening a case |
+| Responsive and preserved features | Headless Chrome inspected 1440, 900, 390, and 320px layouts with no horizontal overflow; Overview retained its seven chart points and health showed Connected |
+| Physical devices and other browsers | Not tested |
+
 ## Pending phases
 
-Routing, dashboard features, authentication, database and business features remain pending.
+Agreed API integration, authentication, database and authorized recovery business actions remain pending.

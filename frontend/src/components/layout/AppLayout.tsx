@@ -4,9 +4,11 @@ import { Sidebar } from './Sidebar'
 
 type AppLayoutProps = {
   children: ReactNode
+  currentView: 'overview' | 'cases'
+  onViewChange: (view: 'overview' | 'cases') => void
 }
 
-export function AppLayout({ children }: AppLayoutProps) {
+export function AppLayout({ children, currentView, onViewChange }: AppLayoutProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [notice, setNotice] = useState('')
   const menuButtonRef = useRef<HTMLButtonElement>(null)
@@ -71,7 +73,11 @@ export function AppLayout({ children }: AppLayoutProps) {
 
   return (
     <div className="flex min-h-dvh bg-shell-ivory text-primary">
-      <Sidebar mobileOpen={mobileOpen} onClose={closeMobileMenu} onNavigate={handleNavigate} firstItemRef={firstItemRef} />
+      <Sidebar currentView={currentView} mobileOpen={mobileOpen} onClose={closeMobileMenu} onNavigate={handleNavigate} onViewChange={(view) => {
+        onViewChange(view)
+        setNotice('')
+        closeMobileMenu()
+      }} firstItemRef={firstItemRef} />
       <div className="flex min-h-dvh min-w-0 flex-1 flex-col">
         <AppHeader onMenuClick={openMobileMenu} menuButtonRef={menuButtonRef} mobileOpen={mobileOpen} />
         <main className="min-w-0 flex-1 overflow-x-clip bg-shell-ivory">
