@@ -1,31 +1,35 @@
 @import "tailwindcss";
 
 @theme static {
-  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
-  --color-navy: #0F172A;
-  --color-navy-secondary: #1E293B;
-  --color-teal: #0D9488;
-  --color-page: #F4F6FA;
+  --font-sans: Inter, "Aptos", "Segoe UI", system-ui, sans-serif;
+  --color-navy: #102C28;
+  --color-navy-secondary: #245747;
+  --color-teal: #245747;
+  --color-page: #F7F8F4;
   --color-surface: #FFFFFF;
-  --color-primary: var(--color-navy);
-  --color-secondary: #64748B;
-  --color-line: #E2E8F0;
+  --color-primary: #102C28;
+  --color-secondary: #69766F;
+  --color-line: #E4E9E3;
+  --color-soft-lime: #D5E9BD;
   --color-success: #16A34A;
   --color-warning: #D97706;
   --color-danger: #DC2626;
   --color-success-ink: #166534;
   --color-warning-ink: #854D0E;
   --color-danger-ink: #991B1B;
-  --radius-control: 0.5rem;
-  --radius-panel: 1rem;
+  --color-shell-forest: #102C28;
+  --color-shell-ivory: #F7F8F4;
+  --color-shell-white: #FFFFFF;
+  --radius-control: 0.625rem;
+  --radius-panel: 0.875rem;
 }
 
 @layer base {
-  body { @apply bg-page font-sans text-base leading-relaxed text-primary; }
-  h1 { @apply text-4xl leading-tight font-semibold tracking-tight sm:text-5xl; }
-  h2 { @apply text-xl font-semibold tracking-tight; }
+  body { @apply bg-page font-sans text-[15px] leading-relaxed text-primary antialiased; }
+  h1 { @apply text-3xl leading-tight font-semibold tracking-[-0.035em] sm:text-4xl; }
+  h2 { @apply text-lg font-semibold tracking-[-0.02em]; }
 }
 
 @utility caption {
-  @apply text-xs font-medium leading-relaxed text-secondary;
+  @apply text-xs font-medium leading-relaxed tracking-[0.01em] text-secondary;
 }

@@ -11,7 +11,7 @@ type BadgeProps = { variant?: keyof typeof variants; children: ReactNode }
 
 export function Badge({ variant = 'neutral', children }: BadgeProps) {
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold ${variants[variant]}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-[0.01em] ${variants[variant]}`}>
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />{children}
     </span>
   )

@@ -2,7 +2,7 @@
 
 Smarter Recovery. Stronger Trust.
 
-RinSetu is a debt recovery and collection platform for banks and NBFCs. Phase 00 establishes the React and FastAPI applications and verifies that they communicate. Phase 01A adds the Foundations preview for frontend design and components. It displays the frontend status and calls the backend once per page load. This phase uses no customer data.
+RinSetu is a debt recovery and collection platform for banks and NBFCs. Phase 00 establishes the React and FastAPI applications and verifies that they communicate. Phase 01A adds the Foundations preview for frontend design and components. Phase 01B provides a reusable responsive application shell with placeholder navigation. The current frontend keeps the Foundations preview as its content; dashboard and business features are not implemented yet. The preview displays frontend status and calls the backend once per page load. This phase uses no customer data.
 
 ## Project files
 
@@ -16,10 +16,11 @@ RecoverIQ/
 │   ├── vite.config.ts      Vite plugins for React and Tailwind, and local port
 │   └── src/
 │       ├── main.tsx        Mounts the app and imports its stylesheet
-│       ├── App.tsx         Renders the design preview
+│       ├── App.tsx         Renders the application shell and design preview
 │       ├── pages/DesignPreview.tsx   Composes the live status and interactive samples
 │       ├── components/ui/   Button.tsx, Card.tsx and Badge.tsx shared primitives
-│       ├── components/layout/   Reserved for shared page layout
+│       ├── components/layout/   AppLayout, responsive AppHeader and Sidebar
+│       ├── config/navigation.ts   Central navigation item configuration
 │       ├── hooks/useBackendHealth.ts   React state, timeout and effect cleanup
 │       ├── services/health.ts   Requests and validates the health response
 │       ├── styles/theme.css    Tailwind entry, named tokens and typography
@@ -40,6 +41,8 @@ RecoverIQ/
 ├── PROGRESS.md             Phase status, verification results and known issues
 └── README.md               Setup, startup and testing guide
 ```
+
+The application shell uses RinSetu's forest green (#102C28), secondary green (#245747), warm ivory (#F7F8F4), white (#FFFFFF) and soft lime (#D5E9BD). Theme tokens and the Foundations design preview remain shared across the UI. Sidebar items are clickable placeholders that announce when their page will be available in a future phase; they do not route to pages yet. Desktop shows labeled navigation, tablet uses a compact icon rail, and mobile opens the navigation as a drawer. On mobile, the drawer can be closed with its close button, the backdrop, or Escape. Keyboard focus moves into the drawer, stays within it while open, and returns to the menu button when it closes.
 
 ## Working with the design preview
 

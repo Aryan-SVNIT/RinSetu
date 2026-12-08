@@ -54,6 +54,42 @@ Adopted RinSetu (ऋणसेतु) and the tagline “Smarter Recovery. Strong
 
 Verification passed on Windows. The existing health endpoint test passed (1 test), and the frontend production build completed TypeScript checking and Vite bundling. The source search found only two previous-name references, both documenting the physical workspace directory in README.md.
 
+## Phase 01B — complete, 8 December 2026
+
+Added a reusable responsive application shell with a forest green sidebar, white header, warm ivory page background, and mobile navigation drawer. Navigation entries come from a central configuration and display a future-phase message when selected; no routing, authentication, dashboard behavior, or business logic was added. The existing Design Preview remains rendered inside the shell, with its original theme tokens and backend health check preserved. No backend files changed.
+
+| Files | Change |
+| --- | --- |
+| frontend/src/components/layout/AppLayout.tsx | Composes header, sidebar, page content, navigation message, and mobile drawer keyboard behavior |
+| frontend/src/components/layout/AppHeader.tsx | Responsive header and keyboard-accessible mobile menu control |
+| frontend/src/components/layout/Sidebar.tsx | Desktop navigation and responsive drawer with close button and backdrop |
+| frontend/src/config/navigation.ts | Central list of placeholder navigation items and icons |
+| frontend/src/App.tsx | Renders the existing Design Preview inside AppLayout |
+| frontend/src/styles/theme.css | Adds shell-specific forest green, warm ivory, and white tokens while retaining existing tokens |
+| README.md, PROGRESS.md | Documented the shell, placeholders, implementation status, and checks |
+
+| Check | Observed result |
+| --- | --- |
+| npm ci | Installed dependencies from the existing lockfile; npm reported 0 vulnerabilities |
+| npm run build | Passed TypeScript checking and Vite production bundling |
+| Available npm scripts | Only `dev` and `build`; there is no separate test or lint script |
+| Browser interaction / physical-device review | Not performed; the drawer and responsive layout were not manually exercised in a browser |
+
+### Phase 01B visual refinement — complete, 8 December 2026
+
+Refined the Phase 01B shell to use the approved RinSetu palette exactly: forest green `#102C28`, secondary green `#245747`, warm ivory `#F7F8F4`, white `#FFFFFF`, and soft lime `#D5E9BD`. The sidebar, header, page spacing, typography and shared Button, Card and Badge styles now use a quieter, more consistent visual system. Desktop keeps labeled navigation, tablet uses a compact icon rail, and mobile keeps the accessible drawer. Removed the duplicate brand header inside the Design Preview while preserving its palette, typography, badges, buttons and live health status.
+
+| Check | Observed result |
+| --- | --- |
+| Frontend production build | `npm run build` passed TypeScript checking and Vite bundling |
+| Chrome responsive review | Captured and inspected 1440×1200 desktop, 900×1200 tablet and 390×844 mobile layouts; document width did not exceed the viewport at any size |
+| Mobile navigation | Chrome keyboard input activated the menu, focus entered the drawer, Tab advanced through navigation, and Escape closed the drawer and returned focus to the menu button |
+| Placeholder navigation | Clicking Overview displayed “Overview will be available in a future phase.” and closed the drawer |
+| Live health endpoint | GET `/api/health` returned `{"status":"ok"}`; the browser preview displayed Connected |
+| Backend endpoint test | 1 test passed; Starlette emitted the existing HTTPX deprecation warning |
+| Whitespace check | `git diff --check` passed |
+| Physical devices and other browsers | Not tested |
+
 ## Pending phases
 
-Phase 01B awaits separate authorization and scope. The sidebar, routing, dashboard, authentication, database and business features remain pending.
+Routing, dashboard features, authentication, database and business features remain pending.
