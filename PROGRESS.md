@@ -54,6 +54,49 @@ Adopted RinSetu (ऋणसेतु) and the tagline “Smarter Recovery. Strong
 
 Verification passed on Windows. The existing health endpoint test passed (1 test), and the frontend production build completed TypeScript checking and Vite bundling. The source search found only two previous-name references, both documenting the physical workspace directory in README.md.
 
-## Pending phases
+## Phase 01B — complete
 
-Phase 01B awaits separate authorization and scope. The sidebar, routing, dashboard, authentication, database and business features remain pending.
+The workspace now uses a responsive navy sidebar, white header, native modal drawer and preview card. Nine grouped navigation buttons update local React state. Backend connection status is live. Notifications and Demo Manager are display-only. The Phase 01A preview remains available through the development-only query parameter documented in README.md.
+
+| File | Purpose |
+| --- | --- |
+| frontend/src/config/navigation.ts | Central typed labels, future paths and Lucide icons |
+| frontend/src/components/layout/AppLayout.tsx | Layout composition, sidebar and drawer state, skip link and scroll regions |
+| frontend/src/components/layout/Sidebar.tsx | Shared bilingual navigation, current selection, compact mode and package version |
+| frontend/src/components/layout/Header.tsx | Section title, responsive navigation toggles and placeholders |
+| frontend/src/components/layout/MobileDrawer.tsx | Modal focus management, dismissal, scroll lock and breakpoint cleanup |
+| frontend/src/App.tsx | Selected workspace, live health card and development preview selection |
+| README.md and PROGRESS.md | Access instructions, manual checks and verification record |
+
+No dependencies added. No backend changes.
+
+| Verification | Actual result |
+| --- | --- |
+| Baseline | Existing production build and automated health test (1 test) passed. Headless Chrome verified the Phase 01A preview, sample button and real Connected state |
+| Final compiler and build | Standalone TypeScript check and Vite production build passed |
+| Automated Chrome viewport checks | 360, 390 and 768 px used the drawer. 1024 and 1440 px used the sidebar. No page or main-content horizontal overflow at the five widths |
+| Desktop navigation | Collapse and expand passed. All nine selections updated the active item, title and future-page message while preserving the URL path. The nav scroll region overflowed vertically at a 420 px viewport height |
+| Mobile navigation and keyboard | Open, close button, backdrop, selection, Escape, Tab/Shift+Tab wrapping, focus return, scroll lock, and mobile-to-desktop resize passed. Skip link focused main at all five widths |
+| Preview and backend | Development design preview rendered its Card and Badge examples, enabled button updated feedback and two buttons remained disabled. Live API displayed Connected. A browser-blocked health request displayed Disconnected, then reloading with the request enabled restored Connected |
+| Console | No new errors during normal navigation. The existing favicon.ico request still returns 404 |
+| Verification limits | ESLint is unconfigured. Browser tests used desktop Chrome with emulated widths. Physical-device, screen-reader and manual cross-browser checks were not performed |
+
+## Phase 01C — complete
+
+URL-based navigation, case detail paths, standalone placeholders and 404 recovery are implemented. TypeScript, the production build, the existing health test and browser routing checks passed. See [frontend progress](docs/FRONTEND_PROGRESS.md) for files, verification and limitations.
+
+## Phase 01D — complete
+
+Reusable frontend components, interaction examples and Indian numeric/date formatters are available. Five formatter tests, the existing health test, TypeScript, production build and browser interaction checks passed. See [frontend progress](docs/FRONTEND_PROGRESS.md) for coverage and limitations.
+
+## Phase 01E — complete
+
+The manager dashboard and read-only case details use a shared deterministic demo portfolio. Both reporting cohorts reconcile. All 11 frontend tests, the existing health test, TypeScript, and the production build passed. See [frontend progress](docs/FRONTEND_PROGRESS.md) for the browser checks and limitations.
+
+## Phase 01F — complete
+
+Frontend verification passed at six viewport widths. Lint, TypeScript, 11 frontend tests, the backend health test and production build passed. See [QA results](docs/FRONTEND_PROGRESS.md) and [frontend handover](docs/FRONTEND_HANDOVER.md).
+
+## Pending work
+
+Authentication and integration with real portfolio, payment and reporting APIs remain pending.

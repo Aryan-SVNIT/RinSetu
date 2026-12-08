@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 
 const variants = {
-  neutral: 'bg-page text-navy-secondary',
+  neutral: 'bg-page text-brand-secondary',
   success: 'bg-success/10 text-success-ink',
   warning: 'bg-warning/10 text-warning-ink',
   danger: 'bg-danger/10 text-danger-ink',

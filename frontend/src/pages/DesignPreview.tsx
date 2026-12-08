@@ -1,3 +1,4 @@
+import { ComponentExamples } from './ComponentExamples'
 import { useState } from 'react'
 import { Layers, Palette, Type, MousePointer2, Tags } from 'lucide-react'
 import { Badge } from '../components/ui/Badge'
@@ -6,9 +7,9 @@ import { Card } from '../components/ui/Card'
 import { useBackendHealth } from '../hooks/useBackendHealth'
 
 const palette = [
-  ['Navy / primary text', 'navy'], ['Secondary navy', 'navy-secondary'], ['Accent teal', 'teal'],
+  ['Forest green', 'brand'], ['Secondary green', 'brand-secondary'], ['Soft lime', 'accent'],
   ['Page', 'page'], ['Surface', 'surface'], ['Secondary text', 'secondary'],
-  ['Border', 'line'], ['Success', 'success'], ['Warning', 'warning'], ['Danger', 'danger'],
+  ['Primary text', 'primary'], ['Border', 'line'], ['Success', 'success'], ['Warning', 'warning'], ['Danger', 'danger'],
 ] as const
 
 export function DesignPreview() {
@@ -21,14 +22,14 @@ export function DesignPreview() {
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-2 text-xl font-bold tracking-tight">
-            <span className="rounded-control bg-navy p-2 text-surface"><Layers size={20} aria-hidden="true" /></span>
+            <span className="rounded-control bg-brand p-2 text-surface"><Layers size={20} aria-hidden="true" /></span>
             RinSetu (ऋणसेतु)
           </div>
           <span className="caption">Smarter Recovery. Stronger Trust.</span>
         </div>
       </header>
       <main className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-8 sm:py-10">
-        <section className="grid gap-8 rounded-panel bg-navy p-6 text-surface sm:p-9 lg:grid-cols-[1fr_19rem] lg:items-center">
+        <section className="grid gap-8 rounded-panel bg-brand p-6 text-surface sm:p-9 lg:grid-cols-[1fr_19rem] lg:items-center">
           <div>
             <p className="mb-3 text-xs font-semibold tracking-widest text-line uppercase">Design system</p>
             <h1>Foundations preview</h1>
@@ -46,7 +47,7 @@ export function DesignPreview() {
           <ul className="mt-5 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-5">
             {palette.map(([name, token]) => (
               <li key={token}>
-                <div aria-hidden="true" className="mb-2 h-10 rounded-control border border-navy/10" style={{ backgroundColor: `var(--color-${token})` }} />
+                <div aria-hidden="true" className="mb-2 h-10 rounded-control border border-brand/10" style={{ backgroundColor: `var(--color-${token})` }} />
                 <span className="text-sm font-medium">{name}</span>
               </li>
             ))}
@@ -55,7 +56,7 @@ export function DesignPreview() {
         <div className="grid gap-5 md:grid-cols-2">
           <Card>
             <h2 className="flex items-center gap-3"><Type size={20} aria-hidden="true" />Typography</h2>
-            <div className="mt-5 space-y-3 border-l-2 border-teal pl-4">
+            <div className="mt-5 space-y-3 border-l-2 border-accent pl-4">
               <p className="text-xl font-semibold tracking-tight">Section heading</p>
               <p>Body text for details and instructions.</p>
               <p className="caption">Caption for supporting information</p>
@@ -80,6 +81,7 @@ export function DesignPreview() {
           </div>
           <p role="status" className="caption mt-4">{message}</p>
         </Card>
+        <ComponentExamples />
       </main>
     </>
   )

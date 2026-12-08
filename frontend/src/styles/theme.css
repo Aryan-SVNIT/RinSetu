@@ -2,17 +2,20 @@
 
 @theme static {
   --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
-  --color-navy: #0F172A;
-  --color-navy-secondary: #1E293B;
-  --color-teal: #0D9488;
-  --color-page: #F4F6FA;
+  --font-heading: Manrope, Inter, system-ui, sans-serif;
+  --font-hindi: "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+  --color-brand: #102C28;
+  --color-brand-secondary: #245747;
+  --color-accent: #D5E9BD;
+  --color-page: #F7F8F4;
   --color-surface: #FFFFFF;
-  --color-primary: var(--color-navy);
-  --color-secondary: #64748B;
-  --color-line: #E2E8F0;
-  --color-success: #16A34A;
-  --color-warning: #D97706;
-  --color-danger: #DC2626;
+  --color-primary: #202925;
+  --color-secondary: #718079;
+  --color-muted: #53635A;
+  --color-line: #E3E7E0;
+  --color-success: #368057;
+  --color-warning: #AC7A28;
+  --color-danger: #B45340;
   --color-success-ink: #166534;
   --color-warning-ink: #854D0E;
   --color-danger-ink: #991B1B;
@@ -22,10 +25,19 @@
 
 @layer base {
   body { @apply bg-page font-sans text-base leading-relaxed text-primary; }
-  h1 { @apply text-4xl leading-tight font-semibold tracking-tight sm:text-5xl; }
-  h2 { @apply text-xl font-semibold tracking-tight; }
+  h1 { @apply font-heading text-2xl leading-tight font-semibold tracking-tight sm:text-3xl; }
+  [lang="hi"] { font-family: var(--font-hindi); }
+  h2 { @apply font-heading text-xl font-semibold tracking-tight; }
 }
 
 @utility caption {
-  @apply text-xs font-medium leading-relaxed text-secondary;
+  @apply text-xs font-medium leading-relaxed text-muted;
+}
+
+@utility page-link {
+  @apply mt-5 inline-flex min-h-11 items-center rounded-control bg-brand px-4 text-sm font-semibold text-surface hover:bg-brand-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+}
+
+@utility field-control {
+  @apply block min-h-11 w-full rounded-control border border-muted bg-surface px-3 py-2 text-base text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed disabled:bg-page disabled:text-muted aria-invalid:border-danger;
 }

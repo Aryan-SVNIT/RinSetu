@@ -1,0 +1,443 @@
+{
+  "agents": [
+    {
+      "id": "A1",
+      "name": "Tara Vale"
+    },
+    {
+      "id": "A2",
+      "name": "Neel Venn"
+    },
+    {
+      "id": "A3",
+      "name": "Mira Lale"
+    }
+  ],
+  "cases": [
+    {
+      "id": "DEMO-1101",
+      "borrower": "A•• K••",
+      "account": "•••• 1101",
+      "loan": "Term loan",
+      "intake": "2026-11-01",
+      "original": 115000,
+      "dpd": 98,
+      "risk": "high",
+      "score": 84,
+      "reason": "Repeated missed instalments in this scenario.",
+      "agent": null,
+      "followUp": "2026-11-05"
+    },
+    {
+      "id": "DEMO-1102",
+      "borrower": "S•• M••",
+      "account": "•••• 1102",
+      "loan": "Vehicle loan",
+      "intake": "2026-11-01",
+      "original": 58000,
+      "dpd": 34,
+      "risk": "medium",
+      "score": 53,
+      "reason": "Partial payments in this scenario.",
+      "agent": "A2",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1103",
+      "borrower": "V•• R••",
+      "account": "•••• 1103",
+      "loan": "Term loan",
+      "intake": "2026-11-01",
+      "original": 36000,
+      "dpd": 16,
+      "risk": "low",
+      "score": 23,
+      "reason": "Short overdue interval in this scenario.",
+      "agent": "A3",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1104",
+      "borrower": "N•• D••",
+      "account": "•••• 1104",
+      "loan": "Vehicle loan",
+      "intake": "2026-11-01",
+      "original": 182000,
+      "dpd": 111,
+      "risk": "high",
+      "score": 91,
+      "reason": "Repeated missed instalments in this scenario.",
+      "agent": "A1",
+      "followUp": "2026-11-05"
+    },
+    {
+      "id": "DEMO-1105",
+      "borrower": "P•• S••",
+      "account": "•••• 1105",
+      "loan": "Term loan",
+      "intake": "2026-11-01",
+      "original": 22000,
+      "dpd": 8,
+      "risk": "low",
+      "score": 18,
+      "reason": "Short overdue interval in this scenario.",
+      "agent": "A2",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1106",
+      "borrower": "R•• V••",
+      "account": "•••• 1106",
+      "loan": "Vehicle loan",
+      "intake": "2026-11-01",
+      "original": 77000,
+      "dpd": 56,
+      "risk": "medium",
+      "score": 56,
+      "reason": "Partial payments in this scenario.",
+      "agent": "A3",
+      "followUp": "2026-11-05"
+    },
+    {
+      "id": "DEMO-1201",
+      "borrower": "A•• K••",
+      "account": "•••• 1201",
+      "loan": "Term loan",
+      "intake": "2026-12-01",
+      "original": 125000,
+      "dpd": 98,
+      "risk": "high",
+      "score": 84,
+      "reason": "Repeated missed instalments in this scenario.",
+      "agent": null,
+      "followUp": "2026-12-05"
+    },
+    {
+      "id": "DEMO-1202",
+      "borrower": "S•• M••",
+      "account": "•••• 1202",
+      "loan": "Vehicle loan",
+      "intake": "2026-12-01",
+      "original": 68000,
+      "dpd": 34,
+      "risk": "medium",
+      "score": 53,
+      "reason": "Partial payments in this scenario.",
+      "agent": "A2",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1203",
+      "borrower": "V•• R••",
+      "account": "•••• 1203",
+      "loan": "Term loan",
+      "intake": "2026-12-01",
+      "original": 46000,
+      "dpd": 16,
+      "risk": "low",
+      "score": 23,
+      "reason": "Short overdue interval in this scenario.",
+      "agent": "A3",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1204",
+      "borrower": "N•• D••",
+      "account": "•••• 1204",
+      "loan": "Vehicle loan",
+      "intake": "2026-12-01",
+      "original": 192000,
+      "dpd": 111,
+      "risk": "high",
+      "score": 91,
+      "reason": "Repeated missed instalments in this scenario.",
+      "agent": "A1",
+      "followUp": "2026-12-05"
+    },
+    {
+      "id": "DEMO-1205",
+      "borrower": "P•• S••",
+      "account": "•••• 1205",
+      "loan": "Term loan",
+      "intake": "2026-12-01",
+      "original": 32000,
+      "dpd": 8,
+      "risk": "low",
+      "score": 18,
+      "reason": "Short overdue interval in this scenario.",
+      "agent": "A2",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1206",
+      "borrower": "R•• V••",
+      "account": "•••• 1206",
+      "loan": "Vehicle loan",
+      "intake": "2026-12-01",
+      "original": 87000,
+      "dpd": 56,
+      "risk": "medium",
+      "score": 56,
+      "reason": "Partial payments in this scenario.",
+      "agent": "A3",
+      "followUp": "2026-12-05"
+    },
+    {
+      "id": "DEMO-1207",
+      "borrower": "T•• B••",
+      "account": "•••• 1207",
+      "loan": "Term loan",
+      "intake": "2026-12-01",
+      "original": 56000,
+      "dpd": 70,
+      "risk": "high",
+      "score": 79,
+      "reason": "Repeated missed instalments in this scenario.",
+      "agent": "A1",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1208",
+      "borrower": "M•• C••",
+      "account": "•••• 1208",
+      "loan": "Vehicle loan",
+      "intake": "2026-12-01",
+      "original": 44000,
+      "dpd": 25,
+      "risk": "unassessed",
+      "score": null,
+      "reason": "No example assessment supplied.",
+      "agent": null,
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1209",
+      "borrower": "D•• N••",
+      "account": "•••• 1209",
+      "loan": "Term loan",
+      "intake": "2026-12-01",
+      "original": 112000,
+      "dpd": 82,
+      "risk": "medium",
+      "score": 59,
+      "reason": "Partial payments in this scenario.",
+      "agent": "A3",
+      "followUp": null
+    },
+    {
+      "id": "DEMO-1210",
+      "borrower": "K•• J••",
+      "account": "•••• 1210",
+      "loan": "Vehicle loan",
+      "intake": "2026-12-01",
+      "original": 64000,
+      "dpd": 42,
+      "risk": "unassessed",
+      "score": null,
+      "reason": "No example assessment supplied.",
+      "agent": "A1",
+      "followUp": null
+    }
+  ],
+  "payments": [
+    {
+      "caseId": "DEMO-1101",
+      "date": "2026-11-06",
+      "amount": 4000,
+      "status": "Pending"
+    },
+    {
+      "caseId": "DEMO-1102",
+      "date": "2026-11-03",
+      "amount": 3000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1103",
+      "date": "2026-11-04",
+      "amount": 4500,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1104",
+      "date": "2026-11-05",
+      "amount": 6000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1104",
+      "date": "2026-11-06",
+      "amount": 4000,
+      "status": "Failed"
+    },
+    {
+      "caseId": "DEMO-1105",
+      "date": "2026-11-06",
+      "amount": 22000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1106",
+      "date": "2026-11-07",
+      "amount": 9000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1201",
+      "date": "2026-12-06",
+      "amount": 4000,
+      "status": "Pending"
+    },
+    {
+      "caseId": "DEMO-1202",
+      "date": "2026-12-03",
+      "amount": 3000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1203",
+      "date": "2026-12-04",
+      "amount": 4500,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1204",
+      "date": "2026-12-05",
+      "amount": 6000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1204",
+      "date": "2026-12-06",
+      "amount": 4000,
+      "status": "Failed"
+    },
+    {
+      "caseId": "DEMO-1205",
+      "date": "2026-12-06",
+      "amount": 32000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1206",
+      "date": "2026-12-07",
+      "amount": 9000,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1207",
+      "date": "2026-12-02",
+      "amount": 10500,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1209",
+      "date": "2026-12-04",
+      "amount": 13500,
+      "status": "Confirmed"
+    },
+    {
+      "caseId": "DEMO-1210",
+      "date": "2026-12-05",
+      "amount": 15000,
+      "status": "Confirmed"
+    }
+  ],
+  "promises": [
+    {
+      "caseId": "DEMO-1101",
+      "recorded": "2026-11-01",
+      "due": "2026-11-04",
+      "amount": 4500,
+      "status": "Broken"
+    },
+    {
+      "caseId": "DEMO-1102",
+      "recorded": "2026-11-01",
+      "due": "2026-11-03",
+      "amount": 3000,
+      "status": "Fulfilled"
+    },
+    {
+      "caseId": "DEMO-1104",
+      "recorded": "2026-11-01",
+      "due": "2026-12-02",
+      "amount": 4500,
+      "status": "Upcoming"
+    },
+    {
+      "caseId": "DEMO-1105",
+      "recorded": "2026-11-01",
+      "due": "2026-11-06",
+      "amount": 22000,
+      "status": "Fulfilled"
+    },
+    {
+      "caseId": "DEMO-1201",
+      "recorded": "2026-12-01",
+      "due": "2026-12-04",
+      "amount": 4500,
+      "status": "Broken"
+    },
+    {
+      "caseId": "DEMO-1202",
+      "recorded": "2026-12-01",
+      "due": "2026-12-03",
+      "amount": 3000,
+      "status": "Fulfilled"
+    },
+    {
+      "caseId": "DEMO-1204",
+      "recorded": "2026-12-01",
+      "due": "2026-12-10",
+      "amount": 4500,
+      "status": "Upcoming"
+    },
+    {
+      "caseId": "DEMO-1205",
+      "recorded": "2026-12-01",
+      "due": "2026-12-06",
+      "amount": 32000,
+      "status": "Fulfilled"
+    },
+    {
+      "caseId": "DEMO-1207",
+      "recorded": "2026-12-01",
+      "due": "2026-12-10",
+      "amount": 4500,
+      "status": "Upcoming"
+    }
+  ],
+  "visits": [
+    {
+      "caseId": "DEMO-1103",
+      "date": "2026-11-03",
+      "agent": "A3"
+    },
+    {
+      "caseId": "DEMO-1105",
+      "date": "2026-11-03",
+      "agent": "A2"
+    },
+    {
+      "caseId": "DEMO-1203",
+      "date": "2026-12-03",
+      "agent": "A3"
+    },
+    {
+      "caseId": "DEMO-1205",
+      "date": "2026-12-03",
+      "agent": "A2"
+    },
+    {
+      "caseId": "DEMO-1207",
+      "date": "2026-12-03",
+      "agent": "A1"
+    },
+    {
+      "caseId": "DEMO-1209",
+      "date": "2026-12-03",
+      "agent": "A3"
+    }
+  ]
+}
