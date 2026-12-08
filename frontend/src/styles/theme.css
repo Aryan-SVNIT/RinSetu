@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --color-navy: #0F172A;
+  --color-navy-secondary: #1E293B;
+  --color-teal: #0D9488;
+  --color-page: #F4F6FA;
+  --color-surface: #FFFFFF;
+  --color-primary: var(--color-navy);
+  --color-secondary: #64748B;
+  --color-line: #E2E8F0;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-success-ink: #166534;
+  --color-warning-ink: #854D0E;
+  --color-danger-ink: #991B1B;
+  --radius-control: 0.5rem;
+  --radius-panel: 1rem;
+}
+
+@layer base {
+  body { @apply bg-page font-sans text-base leading-relaxed text-primary; }
+  h1 { @apply text-4xl leading-tight font-semibold tracking-tight sm:text-5xl; }
+  h2 { @apply text-xl font-semibold tracking-tight; }
+}
+
+@utility caption {
+  @apply text-xs font-medium leading-relaxed text-secondary;
+}

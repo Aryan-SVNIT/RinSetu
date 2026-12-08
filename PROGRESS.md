@@ -21,6 +21,33 @@ Working features include the React welcome page, the FastAPI health endpoint, lo
 - Linux/macOS instructions are provided but were not executed on this Windows machine.
 - Status is checked once per page load. Refresh after starting or stopping the backend.
 
+## Phase 01A — complete, 8 December 2026
+
+Implemented a responsive design preview, Tailwind v4 theme, accessible button states and status badges, and a shared card. The health display uses the real Phase 00 endpoint. Buttons and labeled badges in the component preview are illustrative. No customer data or business operations are involved.
+
+| Files | Change |
+| --- | --- |
+| frontend/package.json, frontend/package-lock.json | Added lucide-react 1.89.0, the only new dependency |
+| src/App.tsx, src/main.tsx (under frontend) | Render the preview and import the theme |
+| src/pages/DesignPreview.tsx | Branding, palette, type samples, live status, and component examples |
+| src/components/ui/{Button,Card,Badge}.tsx | Three typed, reusable UI components |
+| src/services/health.ts, src/hooks/useBackendHealth.ts | Extracted HTTP request and React lifecycle from App |
+| src/styles/theme.css | Replaces src/styles.css with the v4 theme, typography and base styling |
+| src/{assets,components/layout,types,utils}/.gitkeep | Track reserved directories |
+| README.md, PROGRESS.md | Updated the architecture guide and verification record |
+
+| Windows verification | Observed result |
+| --- | --- |
+| Phase 00 baseline | Production build passed, one backend test passed, and Chrome showed Connected and Disconnected as Uvicorn started and stopped |
+| Phase 01A type check and build | Standalone tsc --noEmit and npm run build passed |
+| Browser health check | Disconnected with the API stopped, Connected after starting Uvicorn and loading the page |
+| Responsive layout | Chrome at 375 and 1440 CSS pixels showed no horizontal overflow. Typography and badge cards stacked at 375 and shared a row at 1440 |
+| Tailwind and components | Browser computed styles matched all ten palette colors, white cards with 16px corners, and four distinct badge text colors |
+| Button interactions | Each enabled variant updated the message, disabled and loading controls blocked clicks, loading exposed aria-busy, and keyboard Tab displayed a 2px outline |
+| Lint | No lint configuration or script. Skipped |
+
+Verification used headless desktop Chrome with emulated viewport widths. Physical mobile devices and other browsers were not tested. Sandbox permissions were needed for npm registry access, project writes, and Vite temporary files. The Phase 00 dependency warnings above still apply.
+
 ## Pending phases
 
-Phase 01 awaits the user's scope. Database setup, authentication, risk scoring, agent allocation, payment collection, dashboards, sentiment analysis, GPS tracking and multilingual voice-to-text remain future work.
+Phase 01B awaits separate authorization and scope. The sidebar, routing, dashboard, authentication, database and business features remain pending.
