@@ -1,4 +1,4 @@
-# RecoverIQ development rules
+# RinSetu (ऋणसेतु) development rules
 
 1. Implement only the phase the user currently requests.
 2. Obtain permission before implementing future features.

@@ -22,9 +22,9 @@ export function DesignPreview() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-2 text-xl font-bold tracking-tight">
             <span className="rounded-control bg-navy p-2 text-surface"><Layers size={20} aria-hidden="true" /></span>
-            RecoverIQ
+            RinSetu (ऋणसेतु)
           </div>
-          <span className="caption">Intelligent Debt Recovery Platform</span>
+          <span className="caption">Smarter Recovery. Stronger Trust.</span>
         </div>
       </header>
       <main className="mx-auto max-w-6xl space-y-5 px-5 py-6 sm:px-8 sm:py-10">

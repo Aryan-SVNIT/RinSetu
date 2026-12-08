@@ -1,1 +1,1 @@
-"""RecoverIQ API package."""
+"""RinSetu (ऋणसेतु) API package."""

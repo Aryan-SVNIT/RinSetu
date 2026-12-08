@@ -1,6 +1,8 @@
-# RecoverIQ
+# RinSetu (ऋणसेतु)
 
-RecoverIQ is a debt recovery and collection platform for banks and NBFCs. Phase 00 establishes the React and FastAPI applications and verifies that they communicate. Phase 01A adds the Foundations preview for frontend design and components. It displays the frontend status and calls the backend once per page load. This phase uses no customer data.
+Smarter Recovery. Stronger Trust.
+
+RinSetu is a debt recovery and collection platform for banks and NBFCs. Phase 00 establishes the React and FastAPI applications and verifies that they communicate. Phase 01A adds the Foundations preview for frontend design and components. It displays the frontend status and calls the backend once per page load. This phase uses no customer data.
 
 ## Project files
 
@@ -81,7 +83,7 @@ Open http://127.0.0.1:5173. Use Ctrl+C in each terminal to stop its server.
 
 ## Test the connection
 
-1. With both servers running, open the welcome page. Expect **RecoverIQ**, **Intelligent Debt Recovery Platform**, **Running** and **Connected**.
+1. With both servers running, open the welcome page. Expect **RinSetu (ऋणसेतु)**, **Smarter Recovery. Stronger Trust.**, **Running** and **Connected**.
 2. Open the browser's Network panel and refresh. Inspect the GET to http://127.0.0.1:8000/api/health. A successful health check returns HTTP 200 and `{"status":"ok"}`. The browser allows the page to read the response because FastAPI permits the frontend origin through CORS.
 3. Stop Uvicorn and refresh the frontend. Expect **Disconnected** while the frontend stays **Running**. Restart Uvicorn and refresh to see **Connected** again.
 4. To test the API independently, open http://127.0.0.1:8000/docs and execute GET /api/health. From a terminal use `curl.exe -i http://127.0.0.1:8000/api/health` on Windows or `curl -i http://127.0.0.1:8000/api/health` on Linux/macOS.

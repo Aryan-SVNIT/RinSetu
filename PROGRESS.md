@@ -1,4 +1,4 @@
-# RecoverIQ progress
+# RinSetu (ऋणसेतु) progress
 
 ## Phase 00 — complete, 8 December 2026
 
@@ -47,6 +47,12 @@ Implemented a responsive design preview, Tailwind v4 theme, accessible button st
 | Lint | No lint configuration or script. Skipped |
 
 Verification used headless desktop Chrome with emulated viewport widths. Physical mobile devices and other browsers were not tested. Sandbox permissions were needed for npm registry access, project writes, and Vite temporary files. The Phase 00 dependency warnings above still apply.
+
+## Branding update
+
+Adopted RinSetu (ऋणसेतु) and the tagline “Smarter Recovery. Stronger Trust.” across the interface, application metadata, package metadata, and project documentation.
+
+Verification passed on Windows. The existing health endpoint test passed (1 test), and the frontend production build completed TypeScript checking and Vite bundling. The source search found only two previous-name references, both documenting the physical workspace directory in README.md.
 
 ## Pending phases
 
