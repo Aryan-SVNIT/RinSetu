@@ -1,8 +1,5 @@
 """Exercise the shipped Alembic revision on disposable SQLite files."""
-from collections.abc import Iterator
 from datetime import UTC, date, datetime, timedelta, timezone
-from pathlib import Path
-from tempfile import TemporaryDirectory
 
 import pytest
 from alembic import command
@@ -11,9 +8,8 @@ from sqlalchemy import inspect, select, text
 from sqlalchemy.exc import IntegrityError, StatementError
 from sqlalchemy.orm import Session
 
-from app.core.config import BACKEND_DIR, load_settings
+from app.core.config import BACKEND_DIR
 from app.database.base import Base
-from app.database.connection import build_engine
 from app.models import (
     AgentProfile, AuditLog, Borrower, BorrowerNote, Branch, CaseAssignment, Episode,
     FieldVisit, Lender, LoanAccount, Payment, PromiseToPay, RecoveryCase, RiskAssessment, User,
@@ -21,21 +17,6 @@ from app.models import (
 
 NOW = datetime(2026, 12, 9, 10, tzinfo=timezone(timedelta(hours=5, minutes=30)))
 TODAY = date(2026, 12, 9)
-
-
-@pytest.fixture
-def db(monkeypatch: pytest.MonkeyPatch) -> Iterator[Session]:
-    with TemporaryDirectory(prefix="rinsetu-model-") as directory:
-        path = Path(directory) / "schema.db"
-        monkeypatch.setenv("APP_ENV", "test")
-        monkeypatch.setenv("DATABASE_URL", "sqlite:///" + path.as_posix())
-        command.upgrade(Config(str(BACKEND_DIR / "alembic.ini")), "head")
-        engine = build_engine(load_settings().database_url)
-        try:
-            with Session(engine) as session:
-                yield session
-        finally:
-            engine.dispose()
 
 
 def loan(reference: str) -> LoanAccount:

@@ -42,6 +42,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             }})
         return {"status": "ok"}
 
+    if settings.enable_demo_api and settings.environment in {"development", "test"}:
+        from app.api.router import install_routes
+
+        install_routes(application)
     return application
 
 

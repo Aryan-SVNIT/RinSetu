@@ -97,6 +97,28 @@ The manager dashboard and read-only case details use a shared deterministic demo
 
 Frontend verification passed at six viewport widths. Lint, TypeScript, 11 frontend tests, the backend health test and production build passed. See [QA results](docs/FRONTEND_PROGRESS.md) and [frontend handover](docs/FRONTEND_HANDOVER.md).
 
+## Phase 02B database test maintenance
+
+On 9 December 2026, an inaccessible shared pytest temporary directory on Windows caused ten setup errors. Each database test now gets its own automatically cleaned temporary directory. All 11 backend tests passed on a standard run and again with an unusable pytest temporary root and the cache plugin disabled. The standard run reported a local pytest cache write warning and a Starlette TestClient deprecation warning. See [backend progress](docs/BACKEND_PROGRESS.md) for the Phase 02B implementation record.
+
+## Phase 02C — complete
+
+Installed the initial SQLite schema for 15 foundation tables. All 26 backend tests passed, including rollback and reapplication of the migration on a disposable database. The development database is empty at revision `02c_0001`. See [backend progress](docs/BACKEND_PROGRESS.md) for files and verification.
+
+## Phase 02D — complete
+
+The development SQLite database contains 1,072 synthetic records across the 15 foundation tables. The repeat run inserted zero rows. All 30 backend tests passed on Windows. The [backend progress record](docs/BACKEND_PROGRESS.md) lists the dataset, balances and verification.
+
+## Phase 02E — complete
+
+Six opt-in, loopback-only GET routes expose the synthetic portfolio. The default report reconciled to 85,575,000 paise original and 20,492,500 recovered. All 52 backend tests passed on Windows. Live HTTP verification covered both health endpoints, the six read routes and all three documentation URLs. See [backend progress](docs/BACKEND_PROGRESS.md) for implementation and verification details.
+
+## Phase 02F — complete
+
+Verified Phase 02 from a fresh SQLite database through a real Vite-to-FastAPI browser request. All 58 backend tests and 11 frontend tests passed. Frontend lint, TypeScript and the production build passed. The [backend handover](docs/BACKEND_HANDOVER.md) records commands, sample responses, reporting units and operational limits.
+
 ## Pending work
+
+Phase 03 authentication and authorization await separate approval. The React portfolio still uses its own demo fixture. Frontend business-screen integration and teammate sign-off remain pending.
 
 Authentication and integration with real portfolio, payment and reporting APIs remain pending.

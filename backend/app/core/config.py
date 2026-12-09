@@ -17,6 +17,7 @@ class Settings:
     environment: str
     database_url: URL
     cors_origins: tuple[str, ...]
+    enable_demo_api: bool = False
 
 
 def load_settings(directory: Path = BACKEND_DIR) -> Settings:
@@ -50,4 +51,8 @@ def load_settings(directory: Path = BACKEND_DIR) -> Settings:
         if origin.username or origin.password or origin.path != "/" or origin.query or origin.fragment:
             raise ValueError("CORS origins must contain only scheme, host and optional port")
         origins.append(str(origin).rstrip("/"))
-    return Settings(values.get("APP_NAME") or "RinSetu (ऋणसेतु)", environment, url, tuple(origins))
+    flag = (values.get("ENABLE_DEMO_API") or "false").strip().lower()
+    if flag not in {"true", "false"}:
+        raise ValueError("ENABLE_DEMO_API must be true or false")
+    enabled = flag == "true" and values.get("APP_ENV") in {"development", "test"}
+    return Settings(values.get("APP_NAME") or "RinSetu (ऋणसेतु)", environment, url, tuple(origins), enabled)

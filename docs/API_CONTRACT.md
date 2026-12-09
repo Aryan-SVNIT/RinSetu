@@ -1,22 +1,30 @@
-# RinSetu API contract · draft for joint review
+# RinSetu development API · Phase 02E implementation and integration draft
 
-GET /api/health and GET /api/health/db are implemented. Phase 02A proposes the remaining interface. Frontend and backend developers should record decisions together before implementation or changes to this draft. Existing frontend fixtures are described in [demo assumptions](DEMO_PORTFOLIO.md); their shapes are local view models.
+Both health endpoints and the six Phase 02E GET routes below are implemented and verified. The development wire format follows the Phase 02A proposal. Joint frontend sign-off and client integration are pending. The React view models use rupees and ratios. See [demo assumptions](DEMO_PORTFOLIO.md).
 
-## Shared wire conventions proposed for Phase 02
+## Development wire conventions
 
 Use the existing /api prefix and snake_case JSON. IDs are opaque strings. Date means YYYY-MM-DD in Asia/Kolkata; instant means ISO 8601 UTC with Z. A question mark below means nullable; optional query parameters may be omitted. Every *_paise amount is an integer in INR, restricted to safe JSON integer range at the API boundary. Database calculations use integer arithmetic. recovery_rate_pct is a JSON number in percentage points, rounded once to two decimals; zero original returns 0. cost_per_recovery_paise is null until cost records exist.
 
 For the current React view helpers: `formatINR(amount_paise / 100)` and `formatPercent(recovery_rate_pct / 100)`. Example: 12,500,000 paise renders as ₹1,25,000; a rate of 34.5 represents 34.5%. For the existing synthetic December cohort, ₹8,26,000 original and ₹93,500 recovered correspond to 82,600,000 and 9,350,000 paise, 73,250,000 remaining, and 11.32 percentage points. These are a unit-conversion check, not a promise about the later database seed.
 
-**Development access.** Business reads below require explicitly enabled local development or test mode and synthetic records until Phase 03. Fail closed in other environments. Loopback by default; explicit approved LAN binding only. CORS controls browser origins and grants no identity or permission. Future access scopes below must be enforced on the server. Cross-scope objects should not disclose their existence.
+**Development access.** Business reads below require explicitly enabled local development or test mode and synthetic records until Phase 03. Fail closed in other environments. Loopback access only in 02E. CORS controls browser origins and grants no identity or permission. Future access scopes below must be enforced on the server. Cross-scope objects should not disclose their existence.
 
 **List envelope.** `{items: T[], page: int, page_size: int, total: int}`. Page ≥ 1, default 1; page_size 1–100, default 25. Empty or out-of-range pages return 200 with an empty array. total counts matching records before pagination. Sort only via a field allowlist and bind parameters; add ID as final ascending tiebreaker.
 
-**Business errors (proposal).** `{"error":{"code":"invalid_query","message":"Invalid page size.","fields":[{"field":"page_size","reason":"Expected 1 through 100."}]}}`. fields is an optional array of string pairs. Use 422 for invalid inputs, 404 for unknown/inaccessible objects, 503 for dependency unavailability and 500 for an unexpected failure. Future authentication adds 401/403. Never echo raw SQL, database URLs, credentials, borrower values or stack traces. Existing health success shape is preserved.
+**Business errors.** Invalid queries return `{"error":{"code":"invalid_query","message":"Invalid query parameters. Check the documented ranges and combinations."}}`. Fields in incoming requests and underlying exceptions are omitted from error messages.
 
-**Cutoff semantics.** Dashboard start_date and end_date select the episode intake cohort and its end-of-day reporting cutoff. Require both or neither, start ≤ end. For deterministic demo reads, configure and publish a default reporting window; do not substitute the host clock. Lists/details use the latest available snapshot by default; optional as_of date selects an earlier cutoff. Case lists additionally accept the dashboard cohort pair; end_date then supplies as_of (conflicting values return 422). Display one row per case; balance and risk describe its latest episode visible at cutoff. Dashboard money can cover multiple episodes per case. Define the default window jointly before 02E.
+**Cutoff semantics.** Dashboard start_date and end_date select the episode intake cohort and its end-of-day reporting cutoff. Require both or neither, start ≤ end. For deterministic demo reads, configure and publish a default reporting window; do not substitute the host clock. Lists/details use the latest available snapshot by default; optional as_of date selects an earlier cutoff. Case lists additionally accept the dashboard cohort pair; end_date then supplies as_of (conflicting values return 422). Display one row per case; balance and risk describe its latest episode visible at cutoff. Dashboard money can cover multiple episodes per case. The development default is published below for frontend review.
 
 ## Endpoints
+
+Phase 02F exercised every route over loopback HTTP. Chrome fetched a masked case from a different local Vite origin, and the React health indicator reflected a live API shutdown. The [frontend integration handover](BACKEND_HANDOVER.md) includes the observed case payload, platform startup commands and formatter mappings. Business screens still use the frontend demo.
+
+**Local access.** Set `ENABLE_DEMO_API=true` and explicitly set `APP_ENV=development` or `test` to register the six routes. In production and by default only the health API is registered. Bind Uvicorn to 127.0.0.1 with proxy headers disabled. Business reads require a loopback client and a localhost or loopback Host header. They query the dedicated synthetic lender in a development database. LAN sharing, proxy deployment and role-based access are outside this phase.
+
+**Implemented reporting choices.** The default dashboard intake window is 1 November through 8 December 2026. Lists and details default to the snapshot on 8 December. Supported query dates run from the fixture origin on 1 January through 8 December 2026, inclusive. Dates are ISO calendar strings. Each cutoff includes events before the next Indian midnight. Date pairs must be complete. A settled episode displays zero DPD. Staff and branch metadata are static in this fixture. Changes recorded after cutoff do not contribute to balances or activity. Agent receipt attribution uses half-open assignment intervals; receipts without an effective assignment remain in the portfolio total.
+
+**History and errors.** Fixture promises start upcoming and have at most one dated transition. Failed fixture attempts fail at initiation. Each case detail returns the displayed episode's full fixture history, ordered by time and ID. History limits and truncation metadata are pending before use on larger datasets. Unknown query fields and invalid filter combinations return 422 with a safe error code and message. The optional error field list is omitted. Unknown or out-of-scope records return 404, database failures return 503, and unexpected errors return 500.
 
 All GETs have no request body. Only list endpoints use the list envelope.
 
@@ -24,14 +32,14 @@ All GETs have no request body. Only list endpoints use the list envelope.
 |---|---|---|---|
 | GET /api/health | None | 200 `{"status":"ok"}` · process health | Current, no authentication; no DB dependency |
 | GET /api/health/db | None | 200 `{"status":"ok"}` after a minimal DB query; 503 dependency_unavailable otherwise | 02B implemented, local diagnostics |
-| GET /api/cases | Pagination; q string ≤80 (case ID or masked borrower display); risk low/medium/high/unassessed; status active/resolved; min_dpd/max_dpd nonnegative integers with min ≤ max; agent_id string; unassigned boolean; as_of or cohort dates; sort case_id/dpd/outstanding_paise; direction asc/desc. Default case_id asc; reject conflicting agent/unassigned filters. | 200 list of CaseRow | 02E proposed, assigned agent or scoped manager |
-| GET /api/cases/{case_id} | case_id string; optional as_of | 200 CaseDetail for the selected snapshot; 404 if absent by cutoff | 02E proposed, assigned agent or scoped manager |
-| GET /api/borrowers/{borrower_id} | borrower_id string; optional as_of | 200 BorrowerDetail with only authorized account summaries; 404 when outside scope | 02E proposed, case-related access; no bulk search |
-| GET /api/agents | Pagination; optional branch_id string, as_of, start_date/end_date cohort pair; default display_name asc then agent_id | 200 list of AgentRow for the scoped team | 02E proposed, manager |
-| GET /api/agents/{agent_id} | agent_id string; same dates as agent list | 200 AgentRow; 404 if unavailable | 02E proposed, self or scoped manager |
-| GET /api/dashboard/summary | Optional start_date/end_date; optional branch_id string within scope | 200 Summary, including zero totals for empty cohort | 02E proposed, scoped managers/executives |
+| GET /api/cases | Pagination; q string ≤80 (case ID or masked borrower display); risk low/medium/high/unassessed; status active/resolved; min_dpd/max_dpd nonnegative integers with min ≤ max; agent_id string; unassigned boolean; as_of or cohort dates; sort case_id/dpd/outstanding_paise; direction asc/desc. Default case_id asc; reject conflicting agent/unassigned filters. | 200 list of CaseRow | 02E implemented locally. Future role scope: assigned agent or scoped manager |
+| GET /api/cases/{case_id} | case_id string; optional as_of | 200 CaseDetail for the selected snapshot; 404 if absent by cutoff | 02E implemented locally. Future role scope: assigned agent or scoped manager |
+| GET /api/borrowers/{borrower_id} | borrower_id string; optional as_of | 200 BorrowerDetail with masked demo-lender account summaries; 404 when outside scope | 02E implemented locally. Future role scope: case-related access; no bulk search |
+| GET /api/agents | Pagination; optional branch_id string, as_of, start_date/end_date cohort pair; default display_name asc then agent_id | 200 list of AgentRow for the scoped team | 02E implemented locally. Future role scope: manager |
+| GET /api/agents/{agent_id} | agent_id string; same dates as agent list | 200 AgentRow; 404 if unavailable | 02E implemented locally. Future role scope: self or scoped manager |
+| GET /api/dashboard/summary | Optional start_date/end_date; optional branch_id string within scope | 200 Summary, including zero totals for empty cohort | 02E implemented locally. Future role scope: scoped managers/executives |
 
-### Proposed response types
+### Implemented development response types
 
 All object keys are required unless explicitly noted. Arrays can be empty. Agents accept the same cutoff conflict rules as cases. Report dates outside retained history should return a documented 422 rather than fabricated history.
 

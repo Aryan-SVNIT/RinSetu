@@ -1,8 +1,10 @@
-# RinSetu database design · Phase 02A proposal
+# RinSetu database design · Phase 02C
 
-**Review status:** proposed logical schema. Only the FastAPI health endpoint exists. Phase 02B would configure the engine and sessions; 02C would implement reviewed tables in Alembic migrations; 02D would seed synthetic records; 02E would expose read projections. No migrations or data accompany this document.
+Revision `02c_0001` implements the 15 foundation tables below on SQLite. FastAPI exposes process and database health. Phase 02D provides an explicit development seed command and isolated tests. Phase 02E projects the seeded portfolio into six opt-in GET endpoints. See the [seed instructions](../backend/README.md#seed-the-fictional-portfolio) and [development API contract](API_CONTRACT.md).
 
 ## Identity and history
+
+Phase 02F verified the migration and repeatable seed on a fresh temporary SQLite file. Independent SQL matched the dashboard's opening amount, confirmed receipts and remaining balance at both November and December cutoffs. All five persisted money columns held integers. Case-list reads used four SELECTs at page sizes 1 and 100 on the fixture. See the [handover](BACKEND_HANDOVER.md#verification-and-operational-limits) for test isolation, index observations and scaling limits.
 
 An account is a lender's loan, a case is its stable recovery file, and an episode is one spell of delinquency. An account may exist before it becomes overdue. When intake accepts an eligible overdue account, one transaction resolves its lender-scoped account key, creates or finds its case, and opens or reconciles its episode. A unique constraint guards against concurrent duplicate inserts. Re-read the winning record on conflict. Never reset a balance or reopen solely because an old file was replayed. Require an authoritative later delinquency date, settle conflicting inputs through review, and record the decision.
 
@@ -45,7 +47,7 @@ Every table has a required opaque text primary key `id`. Every table except lend
 
 Primary keys identify a row even if its display name changes. A foreign key checks that a referenced row exists. Many accounts can reference one borrower: that is one-to-many. Normalization stores the borrower once; joins retrieve related data. An index speeds common lookups with extra write/storage cost. A unique index also rejects duplicates. Use RESTRICT on referenced parents, including users, accounts, payments and audit actors. Deactivate master records; retain history by default. Production retention periods, legal holds, access and erasure procedures need lender approval before real data.
 
-### Foundation tables proposed for 02C
+### Foundation tables implemented in 02C
 
 | Table and purpose | Fields beyond common keys | Constraints, indexes, sensitivity and extension |
 |---|---|---|
@@ -67,6 +69,12 @@ Primary keys identify a row even if its display name changes. A foreign key chec
 
 
 ### Deferred tables and controls
+
+**Implementation boundary.** The foreign keys, uniqueness rules, scalar checks and lookup indexes in the foundation dictionary run in SQLite. The ORM converts aware timestamps to fixed-width UTC text. SQLite triggers protect audit rows against update, deletion and replacement and reject changes to an episode's opening amount. Agent and Level-2 Manager users require a branch. Assignment and episode partial unique indexes allow only one open row per case while retaining closed rows. The optional note-to-visit reference checks both the visit and its episode.
+
+The following transaction and reporting rules describe future services. They include role and reporting-hierarchy validation, historical interval overlap detection, authorized status transitions, audit detail allowlists, account-reference canonicalization and gateway verification. The schema stores lender account references as supplied, including leading zeros. A payment row records verification metadata. Verifying a provider's claim requires the later payment integration.
+
+**Using relationships.** A mapped column such as `LoanAccount.principal_paise` stores one field. An ORM relationship such as `Borrower.loans` loads related rows through their foreign keys. Follow `account.recovery_case.episodes` to reach receipts, promises and assessments for each delinquency. These collections load on access within a session. Iterating through 100 borrowers and accessing each loan collection separately could issue 101 queries. A future list endpoint can batch those reads with `selectinload(Borrower.loans)`.
 
 These rows use the same ID, lender FK, nullability and restrictive deletion conventions. Their introduction depends on a reviewed workflow.
 
@@ -92,5 +100,5 @@ These rows use the same ID, lender FK, nullability and restrictive deletion conv
 - **SQLite → PostgreSQL.** Use sync SQLAlchemy per-request sessions and Alembic metadata in later phases. Enable SQLite foreign keys on every connection; use integer/check constraints (including integer storage class where SQLite affinity alone is insufficient) and partial unique indexes. SQLite serializes writers and schema changes can require table rebuilds. On PostgreSQL use BIGINT, TIMESTAMPTZ and equivalent constraints; consider exclusion constraints for nonoverlapping intervals. Test Alembic upgrades on disposable databases of both engines, then backfill/export-import in FK order and reconcile row counts, uniqueness, balances and UTC round trips before cutover.
 - **Read performance.** Page on indexed allowlisted fields with a stable ID tiebreaker. Batch-load related rows or use grouped subqueries; aggregate receipts before joining visits/promises, or one-to-many joins can multiply money totals. Add indexes from measured query plans. Historical episodes add a join but keep an authoritative case trail and durable cohort denominator.
 
-**For team review:** confirm account-key canonicalization, episode identity when a due date is corrected, servicing adjustments, scope/retention policies and historic promise/agent attribution before freezing migrations.
+**For team review.** Confirm account-key canonicalization, episode identity when a due date is corrected, servicing adjustments, scope and retention policies, and historical promise and agent attribution before implementing intake or reporting. Evolve the installed schema through a new revision.
 
