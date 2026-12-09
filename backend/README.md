@@ -1,4 +1,4 @@
-# RinSetu backend · Phase 02B
+# RinSetu backend · Phase 02C
 
 Use Python 3.14 to match the tested environment. From backend/, install pinned direct dependencies and start the development server. The environment file is optional with the default local settings.
 
@@ -57,4 +57,6 @@ python -m alembic upgrade head
 python -m alembic check
 ```
 
-Outside backend/, pass `-c /absolute/path/to/backend/alembic.ini` before the Alembic command. `heads` is empty until the first approved revision. `upgrade head` may create the Alembic version bookkeeping table. There are no business models or revisions yet. In 02C, register approved models in migrations/env.py, generate a candidate revision and review it before applying it. Tests use temporary databases and never need a development migration.
+Outside backend/, pass `-c /absolute/path/to/backend/alembic.ini` before the Alembic command. Revision `02c_0001` creates 15 foundation tables. Apply it with `upgrade head`, verify `current` prints `02c_0001 (head)`, then run `check` to compare the development schema with the ORM. The health probe checks connectivity only. The application starts independently of schema installation.
+
+To inspect the default development database from backend/, run the virtual environment's Python with `-m sqlite3 data/rinsetu.db`. Enter `SELECT name FROM sqlite_schema WHERE type = 'table' ORDER BY name;` to list the tables and `PRAGMA foreign_key_check;` to check referential integrity. An empty result from the second query means SQLite found zero violations. Run `python -m pytest -q tests/test_models.py` to exercise synthetic inserts, rejected writes and downgrade/reapplication on disposable databases. The initial downgrade removes all foundation tables and their contents.

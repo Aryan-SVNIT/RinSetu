@@ -2,4 +2,4 @@ from sqlalchemy.orm import DeclarativeBase
 
 
 class Base(DeclarativeBase):
-    """Shared metadata for future mapped models and Alembic."""
+    """Shared metadata for mapped models and Alembic."""

@@ -1,10 +1,10 @@
 from alembic import context
 
+from app import models  # Register mapped tables on Base.metadata for autogeneration.
 from app.core.config import load_settings
 from app.database.base import Base
 from app.database.connection import build_engine
 
-# Import future mapped model modules here before configuring autogeneration.
 url = load_settings().database_url
 if context.is_offline_mode():
     context.configure(url=url, target_metadata=Base.metadata, literal_binds=True)

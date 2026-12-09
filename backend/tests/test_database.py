@@ -3,6 +3,7 @@ from collections.abc import Iterator
 import os
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 import pytest
 from fastapi import FastAPI, Request
@@ -17,27 +18,34 @@ from app.main import create_app
 
 
 @pytest.fixture
-def application(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> FastAPI:
+def test_dir() -> Iterator[Path]:
+    """Keep each test independent of pytest's shared Windows temp directory."""
+    with TemporaryDirectory(prefix="rinsetu-test-") as directory:
+        yield Path(directory)
+
+
+@pytest.fixture
+def application(test_dir: Path, monkeypatch: pytest.MonkeyPatch) -> FastAPI:
     monkeypatch.setenv("APP_ENV", "test")
     monkeypatch.setenv("DATABASE_URL", "sqlite:///test.db")
     monkeypatch.setenv("CORS_ORIGINS", "http://localhost:5173")
-    return create_app(load_settings(tmp_path))
+    return create_app(load_settings(test_dir))
 
 
-def test_health_and_cors(application: FastAPI, tmp_path: Path) -> None:
+def test_health_and_cors(application: FastAPI, test_dir: Path) -> None:
     with TestClient(application) as client:
         assert client.get("/api/health").json() == {"status": "ok"}
-        assert not (tmp_path / "test.db").exists()
+        assert not (test_dir / "test.db").exists()
         result = client.get("/api/health/db", headers={"Origin": "http://localhost:5173"})
         assert result.status_code == 200
         assert result.json() == {"status": "ok"}
         assert result.headers["access-control-allow-origin"] == "http://localhost:5173"
-        assert (tmp_path / "test.db").is_file()
+        assert (test_dir / "test.db").is_file()
 
 
-def test_unavailable_database(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_unavailable_database(test_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("DATABASE_URL", "sqlite:///absent/path.db")
-    with TestClient(create_app(load_settings(tmp_path))) as client:
+    with TestClient(create_app(load_settings(test_dir))) as client:
         result = client.get("/api/health/db")
         assert result.status_code == 503
         assert result.json() == {"error": {"code": "dependency_unavailable", "message": "Database unavailable."}}
@@ -79,15 +87,15 @@ def test_connections_and_session_lifecycle(application: FastAPI) -> None:
             assert verify.scalar(text("SELECT count(*) FROM parent")) == 0
 
 
-def test_settings_precedence_and_paths(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_settings_precedence_and_paths(test_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     for key in ("APP_NAME", "APP_ENV", "DATABASE_URL", "CORS_ORIGINS"):
         monkeypatch.delenv(key, raising=False)
-    (tmp_path / ".env").write_text("APP_NAME=From file\nDATABASE_URL=sqlite:///example.db\n", encoding="utf-8")
-    assert load_settings(tmp_path).app_name == "From file"
+    (test_dir / ".env").write_text("APP_NAME=From file\nDATABASE_URL=sqlite:///example.db\n", encoding="utf-8")
+    assert load_settings(test_dir).app_name == "From file"
     monkeypatch.setenv("APP_NAME", "Override")
-    settings = load_settings(tmp_path)
+    settings = load_settings(test_dir)
     assert settings.app_name == "Override"
-    assert Path(settings.database_url.database) == tmp_path / "example.db"
+    assert Path(settings.database_url.database) == test_dir / "example.db"
     assert set(settings.cors_origins) == {"http://localhost:5173", "http://127.0.0.1:5173"}
 
 
@@ -95,28 +103,28 @@ def test_settings_precedence_and_paths(tmp_path: Path, monkeypatch: pytest.Monke
     ("DATABASE_URL", "invalid"), ("DATABASE_URL", "sqlite://"),
     ("CORS_ORIGINS", "http://example.org/path"), ("APP_ENV", "typo"),
 ])
-def test_invalid_config(key: str, value: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_invalid_config(key: str, value: str, test_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv(key, value)
     with pytest.raises(ValueError):
-        load_settings(tmp_path)
+        load_settings(test_dir)
 
 
-def test_production_requires_explicit_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_production_requires_explicit_db(test_dir: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("APP_ENV", "production")
     monkeypatch.delenv("DATABASE_URL", raising=False)
     monkeypatch.delenv("CORS_ORIGINS", raising=False)
     with pytest.raises(ValueError):
-        load_settings(tmp_path)
+        load_settings(test_dir)
     monkeypatch.setenv("DATABASE_URL", "sqlite:///explicit.db")
-    assert load_settings(tmp_path).cors_origins == ()
+    assert load_settings(test_dir).cors_origins == ()
 
 
-def test_alembic_cli_outside_backend(tmp_path: Path) -> None:
-    database = tmp_path / "migrations.db"
+def test_alembic_cli_outside_backend(test_dir: Path) -> None:
+    database = test_dir / "migrations.db"
     env = {**os.environ, "APP_ENV": "test", "DATABASE_URL": "sqlite:///" + database.as_posix()}
     for args in (["heads"], ["upgrade", "head"], ["current"], ["check"]):
         subprocess.run(
             [sys.executable, "-m", "alembic", "-c", str(BACKEND_DIR / "alembic.ini"), *args],
-            cwd=tmp_path, env=env, check=True, capture_output=True, text=True,
+            cwd=test_dir, env=env, check=True, capture_output=True, text=True,
         )
     assert database.is_file()
